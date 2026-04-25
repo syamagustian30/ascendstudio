@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend Studio | Elevate Your Digital Presence</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0C10',
+                        darkgrey: '#1F2833',
+                        cyan: '#45A29E',
+                        cyanlight: '#66FCF1',
+                        gold: '#F59E0B',
+                        offwhite: '#C5C6C7'
+                    },
+                    fontFamily: {
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Advanced Effects -->
+    <style>
+        body {
+            background-color: #0B0C10;
+            color: #C5C6C7;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(31, 40, 51, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(102, 252, 241, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Neon Glow Effects */
+        .glow-cyan:hover {
+            box-shadow: 0 0 25px rgba(102, 252, 241, 0.4);
+        }
+        .glow-gold {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.15);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Portfolio 16:9 Landscape Frame */
+        .portfolio-frame {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            position: relative;
+            border-radius: 0.5rem;
+            border: 2px solid #1F2833;
+        }
+        .portfolio-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease-in-out;
+        }
+        .portfolio-frame:hover img {
+            /* Subtle zoom effect for 16:9 images */
+            transform: scale(1.05); 
+        }
+
+        /* Timeline styling */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 24px;
+            width: 2px;
+            background: linear-gradient(to bottom, #66FCF1, #1F2833);
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter antialiased selection:bg-cyanlight selection:text-obsidian">
+
+    <!-- A. Header & Navigation Bar -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 py-4 bg-transparent">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="IMG.PNG" alt="Ascend Studio Logo" class="h-10 w-auto rounded-md shadow-[0_0_10px_rgba(102,252,241,0.2)] transform group-hover:scale-105 transition-transform duration-300">
+                <span class="font-jakarta font-bold text-xl text-white tracking-wide">ASCEND<span class="text-cyanlight">.</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex gap-8 items-center font-medium text-sm text-offwhite">
+                <a href="#about" class="hover:text-cyanlight transition-colors">Tentang</a>
+                <a href="#services" class="hover:text-cyanlight transition-colors">Layanan</a>
+                <a href="#portfolio" class="hover:text-cyanlight transition-colors">Portfolio</a>
+                <a href="#workflow" class="hover:text-cyanlight transition-colors">Proses</a>
+            </nav>
+
+            <!-- CTA -->
+            <a href="#services" class="hidden md:inline-block bg-cyanlight text-obsidian font-semibold px-6 py-2.5 rounded-sm hover:bg-white glow-cyan transition-all duration-300 font-jakarta">
+                Mulai Proyek
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-white text-2xl" id="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- B. Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyanlight/10 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="container mx-auto px-6 md:px-12 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyanlight/30 bg-cyanlight/5 text-cyanlight text-xs font-semibold uppercase tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cyanlight animate-pulse"></span>
+                    Elevate Your Digital Presence
+                </div>
+                <h1 class="font-jakarta text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
+                    Desain Website <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanlight to-blue-500">Premium.</span><br>
+                    Fungsional.<br>
+                    Selesai Lebih Cepat.
+                </h1>
+                <p class="text-lg md:text-xl text-offwhite max-w-xl mb-8 leading-relaxed">
+                    Ascend Studio membantu bisnis Anda melesat dengan spesialisasi UI/UX, Web Design, & Branding. Profesional, responsif, dan siap dalam <strong class="text-white">1 hari</strong>.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 mb-10">
+                    <a href="https://fastwork.id/user/ascend.studio/web-development-87590047" target="_blank" class="bg-cyanlight text-obsidian font-jakarta font-semibold px-8 py-4 rounded-sm hover:bg-white glow-cyan transition-all duration-300 flex items-center gap-2">
+                        Pesan Sekarang (Fastwork) <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                    <a href="#portfolio" class="border border-darkgrey bg-darkgrey/50 text-white font-jakarta font-medium px-8 py-4 rounded-sm hover:bg-darkgrey transition-all duration-300">
+                        Lihat Portfolio
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="flex flex-wrap items-center gap-6 text-sm text-offwhite/80 border-t border-darkgrey pt-6">
+                    <div class="flex items-center gap-2">
+                        <div class="flex text-gold text-lg">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="font-medium text-white">5.0</span> (Verified Freelance)
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-clock text-cyanlight text-lg"></i>
+                        Waktu Respons: 1 Menit
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-check-circle text-cyanlight text-lg"></i>
+                        Penyelesaian: 100%
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Mockup Simulation -->
+            <div class="relative reveal animate-float hidden md:block">
+                <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden glass-panel p-2 shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-obsidian to-darkgrey"></div>
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000&auto=format&fit=crop" alt="Web Design Mockup" class="w-full h-full object-cover rounded-lg opacity-80 mix-blend-overlay">
+                    
+                    <!-- Floating abstract UI elements -->
+                    <div class="absolute top-10 -left-6 glass-panel p-4 rounded-lg flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-cyanlight/20 flex items-center justify-center text-cyanlight"><i class="ph-fill ph-code"></i></div>
+                        <div>
+                            <div class="h-2 w-16 bg-white/20 rounded mb-2"></div>
+                            <div class="h-2 w-24 bg-white/10 rounded"></div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-10 -right-6 glass-panel p-4 rounded-lg">
+                        <div class="text-gold flex gap-1 mb-2 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                        <div class="text-xs font-medium text-white">Client Approved</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- C. About Us / The Advantage -->
+    <section id="about" class="py-24 bg-darkgrey/20 relative">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="font-jakarta text-3xl md:text-4xl font-bold text-white mb-4">Mengapa Ascend Studio?</h2>
+                <p class="text-offwhite">Berlatar belakang hukum dan desain, kami menjamin profesionalisme, kontrak kerja yang jelas, dan hak cipta sepenuhnya milik Anda.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="glass-panel p-8 rounded-sm hover:-translate-y-2 transition-transform duration-300 reveal">
+                    <div class="w-12 h-12 bg-cyanlight/10 text-cyanlight flex items-center justify-center rounded-sm mb-6 text-2xl">
+                        <i class="ph ph-pen-nib"></i>
+                    </div>
+                    <h3 class="font-jakarta font-semibold text-white text-xl mb-3">Spesialis UI/UX</h3>
+                    <p class="text-sm text-offwhite leading-relaxed">Tidak hanya bagus dilihat, tapi dirancang agar sangat mudah digunakan oleh target market Anda.</p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="glass-panel p-8 rounded-sm hover:-translate-y-2 transition-transform duration-300 reveal delay-100">
+                    <div class="w-12 h-12 bg-gold/10 text-gold flex items-center justify-center rounded-sm mb-6 text-2xl">
+                        <i class="ph ph-rocket-launch"></i>
+                    </div>
+                    <h3 class="font-jakarta font-semibold text-white text-xl mb-3">Premium & Cepat</h3>
+                    <p class="text-sm text-offwhite leading-relaxed">Kualitas agensi papan atas, namun dengan kecepatan eksekusi tinggi. Selesai dalam 1 Hari.</p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="glass-panel p-8 rounded-sm hover:-translate-y-2 transition-transform duration-300 reveal delay-200">
+                    <div class="w-12 h-12 bg-cyanlight/10 text-cyanlight flex items-center justify-center rounded-sm mb-6 text-2xl">
+                        <i class="ph ph-brackets-curly"></i>
+                    </div>
+                    <h3 class="font-jakarta font-semibold text-white text-xl mb-3">Clean Code</h3>
+                    <p class="text-sm text-offwhite leading-relaxed">HTML, CSS, dan JavaScript yang rapi, ringan, responsif, dan dioptimasi penuh untuk SEO.</p>
+                </div>
+                <!-- Pillar 4 -->
+                <div class="glass-panel p-8 rounded-sm hover:-translate-y-2 transition-transform duration-300 reveal delay-300">
+                    <div class="w-12 h-12 bg-cyanlight/10 text-cyanlight flex items-center justify-center rounded-sm mb-6 text-2xl">
+                        <i class="ph ph-translate"></i>
+                    </div>
+                    <h3 class="font-jakarta font-semibold text-white text-xl mb-3">Bilingual Support</h3>
+                    <p class="text-sm text-offwhite leading-relaxed">Komunikasi lancar dalam Bahasa Indonesia & English (Tingkat Ahli) untuk pasar global.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- D. Layanan Kami (Pricing) -->
+    <section id="services" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian via-darkgrey/30 to-obsidian z-0"></div>
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="font-jakarta text-3xl md:text-4xl font-bold text-white mb-4">Investasi Digital Anda</h2>
+                <p class="text-offwhite">Pilih layanan yang sesuai dengan fase bisnis Anda. Transaksi 100% Aman melalui sistem Fastwork.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Card 1 -->
+                <div class="glass-panel p-8 md:p-10 rounded-xl flex flex-col reveal">
+                    <div class="inline-block bg-darkgrey text-offwhite text-xs font-semibold px-3 py-1 rounded-full w-max mb-6">Best for Planners</div>
+                    <h3 class="font-jakarta text-2xl font-bold text-white mb-2">Jasa Desain Website (UI/UX)</h3>
+                    <p class="text-offwhite text-sm mb-6">Visualisasi premium sebelum tahap development.</p>
+                    <div class="mb-8">
+                        <span class="text-offwhite text-sm">Mulai</span>
+                        <div class="font-jakarta text-4xl font-bold text-white mt-1">Rp500.000</div>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow text-sm text-offwhite">
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyanlight mt-0.5 text-lg"></i> Wireframing (Struktur Web)</li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyanlight mt-0.5 text-lg"></i> Custom UI/UX Coding (HTML/CSS)</li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyanlight mt-0.5 text-lg"></i> Interactive Prototyping (JS)</li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyanlight mt-0.5 text-lg"></i> Revisi Sesuai Kebutuhan</li>
+                    </ul>
+                    <a href="https://fastwork.id/user/ascend.studio/web-development-87590047" target="_blank" class="block w-full text-center border border-cyanlight text-cyanlight font-semibold py-3 rounded-sm hover:bg-cyanlight hover:text-obsidian transition-colors">
+                        Order via Fastwork
+                    </a>
+                </div>
+
+                <!-- Card 2 (Highlight) -->
+                <div class="bg-gradient-to-b from-[#1F2833] to-[#0B0C10] border border-gold/40 p-8 md:p-10 rounded-xl flex flex-col relative transform md:-translate-y-4 glow-gold reveal delay-100">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-gold to-yellow-400 text-obsidian text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wide">
+                        Most Popular / Express
+                    </div>
+                    <h3 class="font-jakarta text-2xl font-bold text-white mb-2 mt-2">Web Dev 1 Hari Jadi</h3>
+                    <p class="text-offwhite text-sm mb-6">Paket lengkap desain hingga kode siap pakai.</p>
+                    <div class="mb-8">
+                        <span class="text-offwhite text-sm">Mulai</span>
+                        <div class="font-jakarta text-4xl font-bold text-gold mt-1">Rp1.000.000</div>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow text-sm text-offwhite">
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-gold mt-0.5 text-lg"></i> Desain Premium UI/UX</li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-gold mt-0.5 text-lg"></i> Konversi ke HTML/CSS/JS</li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-gold mt-0.5 text-lg"></i> Full Responsive (Mobile Friendly)</li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-gold mt-0.5 text-lg"></i> Animasi Modern & Siap Upload</li>
+                    </ul>
+                    <a href="https://fastwork.id/user/ascend.studio/web-development-87590047" target="_blank" class="block w-full text-center bg-gold text-obsidian font-bold py-3 rounded-sm hover:bg-yellow-400 shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all">
+                        Order via Fastwork
+                    </a>
+                </div>
+            </div>
+            
+            <p class="text-center text-offwhite/60 text-xs mt-8">
+                <i class="ph-fill ph-shield-check text-cyanlight mr-1"></i> Transaksi 100% Aman melalui Fastwork. Dana ditahan sampai Anda puas.
+            </p>
+        </div>
+    </section>
+
+    <!-- E. Portfolio Showcase -->
+    <section id="portfolio" class="py-24 bg-darkgrey/10">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                <div class="max-w-xl">
+                    <h2 class="font-jakarta text-3xl md:text-4xl font-bold text-white mb-4">Karya Terbaik</h2>
+                    <p class="text-offwhite">Hasil desain 100% Native Code (HTML/CSS/JS) yang siap di-hosting kilat via Netlify. Seluruh karya disajikan dalam resolusi tinggi yang memanjakan mata.</p>
+                </div>
+                <!-- Filters -->
+                <div class="flex gap-2 mt-6 md:mt-0 overflow-x-auto pb-2" id="portfolio-filters">
+                    <button class="filter-btn active px-4 py-1.5 rounded-full bg-cyanlight text-obsidian text-sm font-semibold whitespace-nowrap transition" data-filter="all">Semua</button>
+                    <button class="filter-btn px-4 py-1.5 rounded-full bg-darkgrey text-offwhite hover:text-white hover:bg-darkgrey/80 text-sm font-medium whitespace-nowrap transition" data-filter="company">Portofolio & Company</button>
+                    <button class="filter-btn px-4 py-1.5 rounded-full bg-darkgrey text-offwhite hover:text-white hover:bg-darkgrey/80 text-sm font-medium whitespace-nowrap transition" data-filter="resto">Restoran & F&B</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- PORTFOLIO / COMPANY PROFILE (5 ITEMS) -->
+                <!-- Item 1 -->
+                <div class="group reveal portfolio-item" data-category="company">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="1.PNG" alt="Company Profile 1" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Web Company Profile Eksekutif</h4>
+                        <p class="text-cyanlight text-sm mt-1">HTML5, Tailwind CSS, JS</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group reveal delay-100 portfolio-item" data-category="company">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="2.PNG" alt="Company Profile 2" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Landing Page Personal Branding</h4>
+                        <p class="text-cyanlight text-sm mt-1">Custom Code HTML & CSS</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group reveal delay-200 portfolio-item" data-category="company">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="3.PNG" alt="Company Profile 3" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Website Agensi Digital</h4>
+                        <p class="text-cyanlight text-sm mt-1">HTML, CSS, Vanilla JS</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="group reveal portfolio-item" data-category="company">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="4.PNG" alt="Company Profile 4" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Profil Bisnis B2B Profesional</h4>
+                        <p class="text-cyanlight text-sm mt-1">Tailwind CSS & Netlify Ready</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="group reveal delay-100 portfolio-item" data-category="company">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="5.PNG" alt="Company Profile 5" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Website Startup & Tech</h4>
+                        <p class="text-cyanlight text-sm mt-1">Fast Loading HTML/CSS</p>
+                    </div>
+                </div>
+
+
+                <!-- RESTAURANT & F&B (5 ITEMS) -->
+                <!-- Item 6 -->
+                <div class="group reveal delay-200 portfolio-item" data-category="resto">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="6.PNG" alt="Restaurant 1" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Website Restoran Premium</h4>
+                        <p class="text-cyanlight text-sm mt-1">HTML, Tailwind CSS, JS</p>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="group reveal portfolio-item" data-category="resto">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="7.PNG" alt="Restaurant 2" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Landing Page Coffee Shop</h4>
+                        <p class="text-cyanlight text-sm mt-1">Custom HTML & Animasi Interaktif</p>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="group reveal delay-100 portfolio-item" data-category="resto">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="8.PNG" alt="Restaurant 3" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Katalog Menu Digital F&B</h4>
+                        <p class="text-cyanlight text-sm mt-1">Native Code & CSS Dotted List</p>
+                    </div>
+                </div>
+
+                <!-- Item 9 -->
+                <div class="group reveal delay-200 portfolio-item" data-category="resto">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="9.PNG" alt="Restaurant 4" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Reservasi Tempat Makan Tradisional</h4>
+                        <p class="text-cyanlight text-sm mt-1">Responsif Mobile HTML/CSS</p>
+                    </div>
+                </div>
+
+                <!-- Item 10 -->
+                <div class="group reveal portfolio-item" data-category="resto">
+                    <div class="bg-[#2D3748] p-3 rounded-t-xl border-b-0 border border-white/10">
+                        <div class="flex gap-1.5 mb-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="portfolio-frame bg-obsidian">
+                            <img src="10.PNG" alt="Restaurant 5" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="bg-darkgrey p-5 rounded-b-xl border border-white/5 border-t-0">
+                        <h4 class="font-jakarta font-bold text-white text-lg">Landing Page Promo Kuliner</h4>
+                        <p class="text-cyanlight text-sm mt-1">Tailwind CSS & Vanilla JS</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- F. Proses Kerja (Workflow) -->
+    <section id="workflow" class="py-24 relative overflow-hidden">
+        <div class="absolute right-0 top-1/2 w-[500px] h-[500px] bg-cyanlight/5 rounded-full blur-[150px] -translate-y-1/2"></div>
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="font-jakarta text-3xl md:text-4xl font-bold text-white mb-4">Rahasia "1 Hari Jadi"</h2>
+                <p class="text-offwhite">Alur kerja presisi tinggi yang memungkinkan eksekusi sangat cepat tanpa mengorbankan kualitas premium.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative timeline-line">
+                <!-- Step 1 -->
+                <div class="relative pl-14 md:pl-0 md:w-1/2 md:pr-14 mb-12 reveal">
+                    <div class="absolute left-0 md:left-auto md:right-0 w-12 h-12 bg-obsidian border-2 border-cyanlight rounded-full flex items-center justify-center text-cyanlight font-bold font-jakarta z-10 md:translate-x-1/2">01</div>
+                    <div class="glass-panel p-6 rounded-lg">
+                        <h4 class="font-jakarta font-bold text-white text-lg mb-1">Diskusi (Menit ke-1)</h4>
+                        <p class="text-offwhite text-sm">Merespons cepat, memahami brief, dan menyelaraskan visi desain dengan kebutuhan brand Anda.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative pl-14 md:pl-0 md:w-1/2 md:ml-auto md:pl-14 mb-12 reveal">
+                    <div class="absolute left-0 md:left-0 w-12 h-12 bg-obsidian border-2 border-cyanlight rounded-full flex items-center justify-center text-cyanlight font-bold font-jakarta z-10 md:-translate-x-1/2">02</div>
+                    <div class="glass-panel p-6 rounded-lg">
+                        <h4 class="font-jakarta font-bold text-white text-lg mb-1">Konsep Visual (Jam 1 - 6)</h4>
+                        <p class="text-offwhite text-sm">Penyusunan tata letak dan pengerjaan desain antarmuka langsung menggunakan Native HTML & CSS (Tanpa Page Builder).</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative pl-14 md:pl-0 md:w-1/2 md:pr-14 mb-12 reveal">
+                    <div class="absolute left-0 md:left-auto md:right-0 w-12 h-12 bg-obsidian border-2 border-cyanlight rounded-full flex items-center justify-center text-cyanlight font-bold font-jakarta z-10 md:translate-x-1/2">03</div>
+                    <div class="glass-panel p-6 rounded-lg">
+                        <h4 class="font-jakarta font-bold text-white text-lg mb-1">Development (Jam 6 - 18)</h4>
+                        <p class="text-offwhite text-sm">Proses konversi desain menjadi koding HTML/CSS/JS yang presisi, responsif, dan ringan.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative pl-14 md:pl-0 md:w-1/2 md:ml-auto md:pl-14 reveal">
+                    <div class="absolute left-0 md:left-0 w-12 h-12 bg-obsidian border-2 border-gold rounded-full flex items-center justify-center text-gold font-bold font-jakarta z-10 md:-translate-x-1/2 shadow-[0_0_15px_rgba(245,158,11,0.4)]">04</div>
+                    <div class="bg-gradient-to-r from-darkgrey to-obsidian border border-gold/30 p-6 rounded-lg">
+                        <h4 class="font-jakarta font-bold text-gold text-lg mb-1">Handover (Jam ke-24)</h4>
+                        <p class="text-offwhite text-sm">Revisi final jika diperlukan, penyerahan source code asli, dan website Anda siap mengudara.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. Testimoni (Social Proof) -->
+    <section class="py-20 bg-[#12161D]">
+        <div class="container mx-auto px-6 md:px-12 text-center reveal">
+            <i class="ph-fill ph-quotes text-4xl text-darkgrey mb-6 inline-block"></i>
+            <h3 class="font-jakarta text-2xl md:text-3xl font-medium text-white max-w-3xl mx-auto leading-relaxed mb-8">
+                "Pekerjaan luar biasa, cepat, dan sesuai ekspektasi! Kualitas agensi profesional dalam waktu yang sangat singkat."
+            </h3>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-12 bg-cyanlight/20 text-cyanlight rounded-full flex items-center justify-center font-bold font-jakarta text-lg">H</div>
+                <div class="text-left">
+                    <div class="font-jakarta font-bold text-white">HULKUD</div>
+                    <div class="flex text-gold text-sm mt-0.5">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- H. Tech Stack (Marquee) -->
+    <section class="py-12 border-y border-white/5 overflow-hidden bg-obsidian">
+        <div class="container mx-auto px-6 mb-4 text-center">
+            <p class="text-xs uppercase tracking-widest text-offwhite/50 font-semibold">Teknologi Tingkat Ahli yang Kami Gunakan</p>
+        </div>
+        <div class="flex w-full overflow-hidden">
+            <div class="flex animate-marquee whitespace-nowrap items-center gap-16 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Logos -->
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-globe text-3xl"></i> Netlify</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-file-html text-3xl"></i> HTML5</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-file-css text-3xl"></i> CSS3</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-file-js text-3xl"></i> JavaScript</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-wind text-3xl"></i> Tailwind</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-atom text-3xl"></i> React</div>
+                <!-- Duplicate for seamless loop -->
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-globe text-3xl"></i> Netlify</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-file-html text-3xl"></i> HTML5</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-file-css text-3xl"></i> CSS3</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-file-js text-3xl"></i> JavaScript</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-wind text-3xl"></i> Tailwind</div>
+                <div class="flex items-center gap-2 text-2xl font-bold font-jakarta"><i class="ph ph-atom text-3xl"></i> React</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- I. Footer & Final CTA -->
+    <footer class="bg-obsidian pt-24 pb-8 relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-cyanlight/5 rounded-t-[100%] blur-[100px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 relative z-10 text-center">
+            <h2 class="font-jakarta text-4xl md:text-5xl font-bold text-white mb-8 reveal">Siap Meluncurkan Website<br>Impian Anda Besok?</h2>
+            
+            <a href="https://wa.me/6285190074701" target="_blank" class="inline-block bg-cyanlight text-obsidian font-bold font-jakarta px-10 py-5 rounded-sm hover:bg-white glow-cyan transition-all duration-300 text-lg mb-20 reveal delay-100">
+                Konsultasi Gratis Sekarang
+                <span class="block text-xs font-normal text-obsidian/70 mt-1">(Respons dalam 1 Menit)</span>
+            </a>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-offwhite/60">
+                <div class="flex items-center gap-3 font-jakarta font-bold text-white text-lg">
+                    <img src="IMG.PNG" alt="Ascend Studio Logo" class="h-8 w-auto rounded-sm opacity-90">
+                    ASCEND<span class="text-cyanlight">.</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="https://wa.me/6285190074701" target="_blank" class="hover:text-cyanlight transition">WhatsApp</a>
+                    <a href="https://www.instagram.com/ascend.dsgn?igsh=c2s0MWE2eDVjaXFx&utm_source=qr" target="_blank" class="hover:text-cyanlight transition">Instagram</a>
+                    <a href="https://www.linkedin.com/in/syam-a-484959372?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="hover:text-cyanlight transition">LinkedIn</a>
+                    <a href="https://fastwork.id/user/ascend.studio/web-development-87590047" target="_blank" class="hover:text-cyanlight transition">Profil Fastwork</a>
+                </div>
+
+                <p>Copyright &copy; 2026 Ascend Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for Interactivity -->
+    <script>
+        // Sticky Navbar with Glassmorphism
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav');
+                navbar.classList.remove('py-4', 'bg-transparent');
+                navbar.classList.add('py-3');
+            } else {
+                navbar.classList.remove('glass-nav');
+                navbar.classList.add('py-4', 'bg-transparent');
+                navbar.classList.remove('py-3');
+            }
+        });
+
+        // Scroll Reveal Animation via Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // Mobile Menu Toggle (Basic implementation)
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        mobileBtn.addEventListener('click', () => {
+            // A full implementation would expand a mobile menu modal/drawer here.
+            alert("Menu Mobile akan terbuka di sini. (Untuk versi production)");
+        });
+
+        // Portfolio Category Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active classes from all buttons
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-cyanlight', 'text-obsidian');
+                    b.classList.add('bg-darkgrey', 'text-offwhite');
+                });
+                
+                // Add active class to the clicked button
+                btn.classList.add('active', 'bg-cyanlight', 'text-obsidian');
+                btn.classList.remove('bg-darkgrey', 'text-offwhite');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                // Filter items
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        // Re-trigger scroll reveal animation lightly
+                        setTimeout(() => {
+                            item.classList.add('active');
+                        }, 50);
+                    } else {
+                        item.style.display = 'none';
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
